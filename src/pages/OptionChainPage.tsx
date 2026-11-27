@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { OptionChainTable } from '../components/OptionChainTable';
 import { Card } from '../components/ui/Card';
@@ -17,11 +17,9 @@ export function OptionChainPage() {
   const { symbol } = useParams();
   const navigate = useNavigate();
   const underlyings = useQuery('underlyings', () => api.underlyings(), { ttl: 300_000 });
-  const [expiry, setExpiry] = useState<string | undefined>();
-
-  useEffect(() => {
-    setExpiry(undefined);
-  }, [symbol]);
+  const [expirySelection, setExpirySelection] = useState<{ symbol?: string; expiry?: string }>({});
+  const expiry = expirySelection.symbol === symbol ? expirySelection.expiry : undefined;
+  const setExpiry = (next: string) => setExpirySelection({ symbol, expiry: next });
 
   const chain = useQuery(symbol ? `chain:${symbol}` : null, () => api.optionChain(symbol!), { ttl: 60_000 });
 

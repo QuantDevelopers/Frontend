@@ -47,51 +47,53 @@ export function useQuery<T>(
   { ttl = 60_000 }: QueryOptions = {}
 ): QueryState<T> {
   const cached = key ? cache.get(key) : undefined;
-  const [data, setData] = useState<T | undefined>(cached?.data as T | undefined);
-  const [error, setError] = useState<ApiError | null>(null);
-  const [loading, setLoading] = useState<boolean>(!!key && !cached);
+  const [state, setState] = useState<{
+    key: string | null;
+    data: T | undefined;
+    error: ApiError | null;
+    loading: boolean;
+  }>({
+    key,
+    data: cached?.data as T | undefined,
+    error: null,
+    loading: !!key && !cached,
+  });
   const [nonce, setNonce] = useState(0);
 
   // Latest fetcher without making it an effect dependency (callers pass inline closures).
   const fetcherRef = useRef(fetcher);
-  fetcherRef.current = fetcher;
+  useEffect(() => {
+    fetcherRef.current = fetcher;
+  });
   const forceRef = useRef(false);
 
   useEffect(() => {
-    if (!key) {
-      setData(undefined);
-      setLoading(false);
-      setError(null);
-      return;
-    }
+    if (!key) return;
     let active = true;
     const hit = cache.get(key);
     const fresh = hit && Date.now() - hit.at < ttl;
 
-    if (hit) setData(hit.data as T);
     if (fresh && !forceRef.current) {
-      setLoading(false);
-      setError(null);
       return;
     }
     if (forceRef.current) {
       cache.delete(key);
       forceRef.current = false;
     }
-    if (!hit) setData(undefined);
-    setLoading(true);
-    setError(null);
 
     run(key, () => fetcherRef.current())
       .then((result) => {
         if (!active) return;
-        setData(result);
-        setLoading(false);
+        setState({ key, data: result, error: null, loading: false });
       })
       .catch((err: unknown) => {
         if (!active) return;
-        setError(err instanceof ApiError ? err : new ApiError(String(err), null));
-        setLoading(false);
+        setState({
+          key,
+          data: hit?.data as T | undefined,
+          error: err instanceof ApiError ? err : new ApiError(String(err), null),
+          loading: false,
+        });
       });
 
     return () => {
@@ -101,8 +103,22 @@ export function useQuery<T>(
 
   const reload = useCallback(() => {
     forceRef.current = true;
+    setState((prev) => ({ ...prev, loading: true, error: null }));
     setNonce((n) => n + 1);
   }, []);
 
-  return { data, error, loading, reload };
+  if (!key) {
+    return { data: undefined, error: null, loading: false, reload };
+  }
+
+  if (state.key !== key) {
+    return {
+      data: cached?.data as T | undefined,
+      error: null,
+      loading: !cached,
+      reload,
+    };
+  }
+
+  return { data: state.data, error: state.error, loading: state.loading, reload };
 }

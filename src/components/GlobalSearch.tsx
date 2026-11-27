@@ -45,10 +45,6 @@ export function GlobalSearch() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  useEffect(() => {
-    setHighlight(-1);
-  }, [query]);
-
   const go = (path: string) => {
     setOpen(false);
     setText('');
@@ -82,6 +78,7 @@ export function GlobalSearch() {
         value={text}
         onChange={(e) => {
           setText(e.target.value);
+          setHighlight(-1);
           setOpen(true);
         }}
         onFocus={() => setOpen(true)}
@@ -94,7 +91,10 @@ export function GlobalSearch() {
       {text && (
         <button
           type="button"
-          onClick={() => setText('')}
+          onClick={() => {
+            setText('');
+            setHighlight(-1);
+          }}
           className="absolute left-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-white"
           aria-label="پاک کردن"
         >

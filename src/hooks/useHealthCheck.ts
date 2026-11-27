@@ -20,9 +20,16 @@ export function useHealthCheck() {
   }, []);
 
   useEffect(() => {
-    check();
-    const id = setInterval(check, POLL_INTERVAL);
-    return () => clearInterval(id);
+    const initial = setTimeout(() => {
+      void check();
+    }, 0);
+    const id = setInterval(() => {
+      void check();
+    }, POLL_INTERVAL);
+    return () => {
+      clearTimeout(initial);
+      clearInterval(id);
+    };
   }, [check]);
 
   return { state, recheck: check };

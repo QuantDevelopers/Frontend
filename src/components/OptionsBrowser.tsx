@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDebounce } from '../hooks/useDebounce';
 import { useQuery } from '../hooks/useQuery';
@@ -37,10 +37,6 @@ export function OptionsBrowser({ underlyingSymbol, underlyings }: OptionsBrowser
   const [page, setPage] = useState(1);
   const q = useDebounce(text.trim(), 300);
 
-  useEffect(() => {
-    setPage(1);
-  }, [q, type, status, ua]);
-
   const params: ListOptionsParams = {
     q: q || undefined,
     contract_type: type === 'ALL' ? undefined : type,
@@ -64,12 +60,23 @@ export function OptionsBrowser({ underlyingSymbol, underlyings }: OptionsBrowser
       <div className="flex flex-wrap items-center gap-2.5 border-b border-slate-200 px-4 py-3">
         <input
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => {
+            setText(e.target.value);
+            setPage(1);
+          }}
           placeholder="نماد، نام، insCode یا ISIN"
           className="input min-w-[200px] flex-1 py-1.5"
         />
         {!underlyingSymbol && underlyings && (
-          <select value={ua} onChange={(e) => setUa(e.target.value)} className="input w-auto py-1.5" aria-label="دارایی پایه">
+          <select
+            value={ua}
+            onChange={(e) => {
+              setUa(e.target.value);
+              setPage(1);
+            }}
+            className="input w-auto py-1.5"
+            aria-label="دارایی پایه"
+          >
             <option value="">همه دارایی‌های پایه</option>
             {underlyings.map((u) => (
               <option key={u.id} value={u.symbol_fa}>
@@ -81,7 +88,10 @@ export function OptionsBrowser({ underlyingSymbol, underlyings }: OptionsBrowser
         <SegmentedControl<TypeFilter>
           ariaLabel="نوع قرارداد"
           value={type}
-          onChange={setType}
+          onChange={(next) => {
+            setType(next);
+            setPage(1);
+          }}
           options={[
             { value: 'ALL', label: 'همه' },
             { value: 'CALL', label: 'خرید' },
@@ -91,7 +101,10 @@ export function OptionsBrowser({ underlyingSymbol, underlyings }: OptionsBrowser
         <SegmentedControl<StatusFilter>
           ariaLabel="وضعیت"
           value={status}
-          onChange={setStatus}
+          onChange={(next) => {
+            setStatus(next);
+            setPage(1);
+          }}
           options={[
             { value: 'active', label: 'فعال' },
             { value: 'expired', label: 'منقضی' },

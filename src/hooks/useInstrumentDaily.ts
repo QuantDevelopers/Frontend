@@ -3,7 +3,7 @@ import { api } from '../services/api';
 import type { InstrumentType } from '../types/api';
 import { useQuery } from './useQuery';
 
-/** Full daily history (from 1402/01/01, newest first) for one instrument; shared by all detail tabs. */
+/** Full daily history (from 1404/01/01, newest first) for one instrument; shared by all detail tabs. */
 export function useInstrumentDaily(type: InstrumentType, symbol: string | undefined) {
   return useQuery(
     symbol ? `daily:${type}:${symbol}` : null,

@@ -2,8 +2,8 @@
  * Project-wide constants derived from the course rules (قواعد پروژه).
  */
 
-/** Phase 1 data scope starts at 1402/01/01 (Solar Hijri) = 2023-03-21. */
-export const DATA_START_DATE = '2023-03-21';
+/** Phase 1 data scope starts at 1404/01/01 (Solar Hijri) = 2025-03-21. */
+export const DATA_START_DATE = '2025-03-21';
 
 /** Backend cap for GET /daily-history `limit` — enough for ~4 years of trading days. */
 export const DAILY_HISTORY_MAX_LIMIT = 1000;

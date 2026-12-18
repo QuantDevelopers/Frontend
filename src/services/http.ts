@@ -10,7 +10,7 @@ const API_BASE_URL: string =
  */
 export const http = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 15000,
+  timeout: 60000,
   headers: {
     Accept: 'application/json',
     'Accept-Language': 'fa_IR',

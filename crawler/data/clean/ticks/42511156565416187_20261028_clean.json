@@ -1,0 +1,122 @@
+[
+  {
+    "insCode": "42511156565416187",
+    "date": "20261028",
+    "nTran": 1,
+    "hEven": 103806,
+    "time": "10:38:06",
+    "price": 27002.0,
+    "quantity": 1,
+    "contract_size": 1000,
+    "notional_value": 27002000.0,
+    "is_canceled": false
+  },
+  {
+    "insCode": "42511156565416187",
+    "date": "20261028",
+    "nTran": 2,
+    "hEven": 103910,
+    "time": "10:39:10",
+    "price": 27002.0,
+    "quantity": 2,
+    "contract_size": 1000,
+    "notional_value": 54004000.0,
+    "is_canceled": false
+  },
+  {
+    "insCode": "42511156565416187",
+    "date": "20261028",
+    "nTran": 3,
+    "hEven": 112241,
+    "time": "11:22:41",
+    "price": 28300.0,
+    "quantity": 2,
+    "contract_size": 1000,
+    "notional_value": 56600000.0,
+    "is_canceled": false
+  },
+  {
+    "insCode": "42511156565416187",
+    "date": "20261028",
+    "nTran": 4,
+    "hEven": 113117,
+    "time": "11:31:17",
+    "price": 28300.0,
+    "quantity": 1,
+    "contract_size": 1000,
+    "notional_value": 28300000.0,
+    "is_canceled": false
+  },
+  {
+    "insCode": "42511156565416187",
+    "date": "20261028",
+    "nTran": 5,
+    "hEven": 114102,
+    "time": "11:41:02",
+    "price": 28600.0,
+    "quantity": 45,
+    "contract_size": 1000,
+    "notional_value": 1287000000.0,
+    "is_canceled": false
+  },
+  {
+    "insCode": "42511156565416187",
+    "date": "20261028",
+    "nTran": 7,
+    "hEven": 115020,
+    "time": "11:50:20",
+    "price": 28800.0,
+    "quantity": 47,
+    "contract_size": 1000,
+    "notional_value": 1353600000.0,
+    "is_canceled": false
+  },
+  {
+    "insCode": "42511156565416187",
+    "date": "20261028",
+    "nTran": 8,
+    "hEven": 115309,
+    "time": "11:53:09",
+    "price": 28800.0,
+    "quantity": 5,
+    "contract_size": 1000,
+    "notional_value": 144000000.0,
+    "is_canceled": false
+  },
+  {
+    "insCode": "42511156565416187",
+    "date": "20261028",
+    "nTran": 9,
+    "hEven": 122855,
+    "time": "12:28:55",
+    "price": 28251.0,
+    "quantity": 1,
+    "contract_size": 1000,
+    "notional_value": 28251000.0,
+    "is_canceled": false
+  },
+  {
+    "insCode": "42511156565416187",
+    "date": "20261028",
+    "nTran": 10,
+    "hEven": 122900,
+    "time": "12:29:00",
+    "price": 28250.0,
+    "quantity": 5,
+    "contract_size": 1000,
+    "notional_value": 141250000.0,
+    "is_canceled": false
+  },
+  {
+    "insCode": "42511156565416187",
+    "date": "20261028",
+    "nTran": 11,
+    "hEven": 123007,
+    "time": "12:30:07",
+    "price": 31000.0,
+    "quantity": 2,
+    "contract_size": 1000,
+    "notional_value": 62000000.0,
+    "is_canceled": false
+  }
+]
